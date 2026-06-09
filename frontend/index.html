@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTC 5m Terminal</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>BTC 5-Min Terminal</h1>
+      <p id="market-title" class="subtitle">Loading market…</p>
+    </div>
+    <div class="countdown">
+      <span class="label">Window ends</span>
+      <span id="countdown" class="value">--:--</span>
+    </div>
+  </header>
+
+  <section class="book-grid">
+    <div class="book-card up">
+      <h2>UP</h2>
+      <div class="prices">
+        <span>Bid <strong id="up-bid">—</strong></span>
+        <span>Ask <strong id="up-ask">—</strong></span>
+        <span>Last <strong id="up-last">—</strong></span>
+      </div>
+    </div>
+    <div class="book-card down">
+      <h2>DOWN</h2>
+      <div class="prices">
+        <span>Bid <strong id="down-bid">—</strong></span>
+        <span>Ask <strong id="down-ask">—</strong></span>
+        <span>Last <strong id="down-last">—</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="size-row">
+      <span class="label">Size (USDC)</span>
+      <div id="size-buttons" class="btn-group"></div>
+    </div>
+    <div class="chain-row">
+      <label for="chain-preset">Chain on fill</label>
+      <select id="chain-preset">
+        <option value="none">None</option>
+        <option value="sell_all">Sell all on fill</option>
+        <option value="flip">Flip on fill</option>
+      </select>
+      <label class="checkbox">
+        <input type="checkbox" id="arm-chain" checked /> Arm chain
+      </label>
+    </div>
+    <div class="action-row">
+      <button id="btn-up" class="btn up">BUY UP <kbd>U</kbd></button>
+      <button id="btn-down" class="btn down">BUY DOWN <kbd>D</kbd></button>
+      <button id="btn-sell" class="btn sell">SELL ALL <kbd>S</kbd></button>
+      <button id="btn-cancel" class="btn cancel">CANCEL ALL <kbd>Esc</kbd></button>
+    </div>
+  </section>
+
+  <section class="fill-log">
+    <h3>Fill log</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Time</th>
+          <th>Side</th>
+          <th>Outcome</th>
+          <th>Price</th>
+          <th>Size</th>
+          <th>Latency</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="fill-body"></tbody>
+    </table>
+  </section>
+
+  <footer class="footer">
+    <span>Balance: <strong id="balance">—</strong> pUSD</span>
+    <span>Open orders: <strong id="open-orders">—</strong></span>
+    <span id="conn-user" class="status">User WS</span>
+    <span id="conn-market" class="status">Market WS</span>
+    <span id="conn-heartbeat" class="status">Heartbeat</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

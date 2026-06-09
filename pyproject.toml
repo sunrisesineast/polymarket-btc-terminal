@@ -1,0 +1,30 @@
+[project]
+name = "polymarket-btc-terminal"
+version = "0.1.0"
+description = "Local trading terminal for Polymarket BTC 5-min Up/Down markets"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "py-clob-client-v2",
+    "py-builder-relayer-client @ git+https://github.com/Polymarket/py-builder-relayer-client.git",
+    "py-builder-signing-sdk",
+    "fastapi",
+    "uvicorn[standard]",
+    "httpx",
+    "websocket-client",
+    "python-dotenv",
+    "pydantic",
+    "web3",
+]
+
+[project.scripts]
+polymarket-onboard = "scripts.onboard:main"
+polymarket-serve = "server.main:run"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["server*", "scripts*"]
